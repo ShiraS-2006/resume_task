@@ -1,0 +1,128 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: 'Assistant', 'Segoe UI', system-ui, sans-serif;
+  direction: rtl;
+  /* רקע סולידי, נקי ויוקרתי עם מעבר צבעים כמעט בלתי מורגש */
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  color: #1e293b;
+  padding: 40px 20px;
+}
+
+/* =========================================
+   2. פריסת המסך (The Layout)
+   ========================================= */
+.main-layout {
+  display: grid;
+  /* 65% להזנה, 35% לתצוגה המקדימה - פרופורציה של הייטק */
+  grid-template-columns: 1.5fr 1fr; 
+  gap: 40px;
+  max-width: 1450px;
+  margin: 0 auto;
+  align-items: flex-start;
+}
+
+/* =========================================
+   3. עיצוב אינפוטים ושדות (The Core Fix)
+   ========================================= */
+/* הגדרה גלובלית בתוך הקומפוננטה שתשתלט על הכל */
+::ng-deep input, 
+::ng-deep select, 
+::ng-deep textarea {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  display: block !important;
+  padding: 14px 16px !important;
+  margin-top: 8px !important;
+  margin-bottom: 20px !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  background-color: #ffffff !important;
+  font-size: 1rem !important;
+  transition: all 0.2s ease-in-out !important;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.02) !important;
+}
+
+/* אפקט פוקוס חזק ונקי */
+::ng-deep input:focus, 
+::ng-deep textarea:focus {
+  outline: none !important;
+  border-color: #3b82f6 !important; /* כחול מקצועי */
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1) !important;
+  background-color: #fff !important;
+}
+
+/* עיצוב התוויות (Labels) */
+::ng-deep label {
+  display: block !important;
+  font-weight: 600 !important;
+  color: #475569 !important;
+  font-size: 0.9rem !important;
+  margin-right: 4px !important;
+}
+
+/* =========================================
+   4. כרטיסי הזנה (Input Cards)
+   ========================================= */
+.input-section {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 40px;
+  /* צל יוקרתי (Soft Shadow) */
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+}
+
+/* =========================================
+   5. תצוגה מקדימה (Floating CV)
+   ========================================= */
+.preview-container {
+  position: sticky;
+  top: 40px;
+  background: #ffffff;
+  border-radius: 8px;
+  /* צל חזק יותר שמפריד את הדף מהרקע */
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  border: 1px solid #cbd5e1;
+  min-height: 800px;
+}
+
+/* =========================================
+   6. כותרות וכפתורים
+   ========================================= */
+h2 {
+  font-size: 1.6rem;
+  color: #0f172a;
+  margin-bottom: 25px;
+  font-weight: 800;
+  border-right: 4px solid #3b82f6;
+  padding-right: 15px;
+}
+
+::ng-deep button {
+  background-color: #3b82f6 !important;
+  color: white !important;
+  font-weight: 600 !important;
+  padding: 12px 24px !important;
+  border-radius: 10px !important;
+  border: none !important;
+  cursor: pointer !important;
+  transition: transform 0.1s, background 0.2s !important;
+}
+
+::ng-deep button:hover {
+  background-color: #2563eb !important;
+  transform: translateY(-1px) !important;
+}
+
+/* התאמה למסכים קטנים */
+@media (max-width: 1100px) {
+  .main-layout { grid-template-columns: 1fr; }
+  .preview-container { position: static; }
+}

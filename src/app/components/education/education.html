@@ -1,0 +1,101 @@
+<div class="education-container">
+  <h2>פירוט השכלה</h2>
+  
+  <form [formGroup]="educationForm">
+    <div formArrayName="educations">
+      
+      <div *ngFor="let edu of educations.controls; let i = index" 
+           [formGroupName]="i" 
+           class="edu-card" 
+           style="border: 1px solid #ddd; padding: 20px; margin-bottom: 20px; border-radius: 8px;">
+        
+        <header style="display: flex; justify-content: space-between; align-items: center;">
+          <h3>פריט השכלה #{{ i + 1 }}</h3>
+          <button type="button" 
+                  *ngIf="educations.length > 1" 
+                  (click)="removeEducation(i)" 
+                  style="color: red;">
+            מחק השכלה
+          </button>
+        </header>
+
+        <div class="grid-form">
+          <div class="form-group">
+            <label>מוסד לימודים:</label>
+            <input type="text" formControlName="institution" placeholder="לדוגמה: אוניברסיטת תל אביב">
+          </div>
+
+          <div class="form-group">
+            <label>סוג תואר:</label>
+            <select formControlName="degree">
+              <option value="">בחר סוג תואר</option>
+              <option value="תעודה">תעודה</option>
+              <option value="תואר ראשון">תואר ראשון</option>
+              <option value="תואר שני">תואר שני</option>
+              <option value="דוקטורט">דוקטורט</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>תחום לימודים:</label>
+            <input type="text" formControlName="field" placeholder="לדוגמה: מדעי המחשב">
+          </div>
+
+          <div class="form-group">
+            <label>סטטוס:</label>
+            <select formControlName="status">
+              <option value="finished">סיימתי</option>
+              <option value="studying">לומדת כרגע</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>תאריך התחלה:</label>
+            <input type="date" formControlName="startDate">
+          </div>
+
+          <div class="form-group" *ngIf="edu.get('status')?.value !== 'studying'">
+            <label>תאריך סיום:</label>
+            <input type="date" formControlName="endDate">
+          </div>
+
+          <div class="form-group">
+            <label>ממוצע ציונים (0-100):</label>
+            <input type="number" formControlName="grade" min="0" max="100">
+          </div>
+
+          <div class="form-group checkbox">
+            <label>
+              <input type="checkbox" formControlName="isExcellence"> הצטיינות יתרה
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>תיאור קצר על הלימודים:</label>
+          <textarea formControlName="description" rows="3"></textarea>
+        </div>
+
+        <div class="courses-section" style="background: #f9f9f9; padding: 10px; border-radius: 5px;">
+          <h4>קורסים מרכזיים:</h4>
+          <div formArrayName="courses">
+            <div *ngFor="let course of getCourses(i).controls; let j = index" style="margin-bottom: 5px;">
+              <input [formControlName]="j" placeholder="שם הקורס">
+              <button type="button" 
+                      *ngIf="getCourses(i).length > 1" 
+                      (click)="removeCourse(i, j)">
+                הסר
+              </button>
+            </div>
+          </div>
+          <button type="button" (click)="addCourse(i)" style="margin-top: 5px;">+ הוסף קורס</button>
+        </div>
+
+      </div>
+    </div>
+
+    <button type="button" (click)="addEducation()" class="btn-add-edu">
+      + הוסף פריט השכלה נוסף
+    </button>
+  </form>
+</div>

@@ -1,0 +1,27 @@
+<div class="cv-paper" *ngIf="cvData$ | async as data">
+  <div class="cv-content">
+    <section class="personal-info" *ngIf="data.personal">
+      <h1>{{ data.personal.fullName || 'שם מלא' }}</h1>
+      <p>{{ data.personal.email }} | {{ data.personal.phone }}</p>
+      <p class="desc">{{ data.personal.description }}</p>
+    </section>
+
+    <hr *ngIf="data.education?.length > 0">
+
+    <section class="education-info" *ngIf="data.education?.length > 0">
+      <h2>השכלה</h2>
+      <div *ngFor="let edu of data.education" class="edu-item">
+        <div class="edu-header">
+          <strong>{{ edu.institution }}</strong>
+          <span>{{ edu.startDate | date:'MM/yyyy' }} - {{ edu.status === 'studying' ? 'לומדת כרגע' : (edu.endDate | date:'MM/yyyy') }}</span>
+        </div>
+        <p>{{ edu.degree }} ב{{ edu.field }} <span *ngIf="edu.grade">| ממוצע: {{ edu.grade }}</span></p>
+        <p *ngIf="edu.isExcellence">⭐ מצטיינת</p>
+        
+        <div class="courses" *ngIf="edu.courses?.length > 0">
+            <strong>קורסים:</strong> {{ edu.courses.join(', ') }}
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

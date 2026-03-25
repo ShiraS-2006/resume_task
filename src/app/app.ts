@@ -1,12 +1,13 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { PersonalDetails } from './components/personal-details/personal-details';
+import { Education } from './components/education/education';
+import { CvPreview } from './components/cv-preview/cv-preview';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [PersonalDetails, Education, CvPreview], // וודאי שהשמות כאן תואמים ל-export בקבצים שלהם
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {
-  protected readonly title = signal('cv-builder');
-}
+export class AppComponent {}

@@ -1,0 +1,27 @@
+<div class="container">
+  <h2>פרטים אישיים</h2>
+  <form #personalForm="ngForm">
+    <div class="form-group">
+      <label>שם מלא:</label>
+      <input type="text" name="fullName" [(ngModel)]="personalDetails.fullName" (ngModelChange)="onDataChange()" required #nameModel="ngModel">
+      <div *ngIf="nameModel.invalid && nameModel.touched" class="error">שדה זה הוא חובה</div>
+    </div>
+
+    <div class="form-group">
+      <label>אימייל:</label>
+      <input type="email" name="email" [(ngModel)]="personalDetails.email" (ngModelChange)="onDataChange()" required email #emailModel="ngModel">
+      <div *ngIf="emailModel.invalid && emailModel.touched" class="error">נא להזין אימייל תקין</div>
+    </div>
+
+    <div class="form-group">
+      <label>טלפון:</label>
+      <input type="text" name="phone" [(ngModel)]="personalDetails.phone" (ngModelChange)="onDataChange()" required pattern="^[0-9]*$" #phoneModel="ngModel">
+      <div *ngIf="phoneModel.invalid && phoneModel.touched" class="error">ספרות בלבד</div>
+    </div>
+
+    <div class="form-group">
+      <label>תיאור קצר:</label>
+      <textarea name="description" [(ngModel)]="personalDetails.description" (ngModelChange)="onDataChange()" required></textarea>
+    </div>
+  </form>
+</div>
